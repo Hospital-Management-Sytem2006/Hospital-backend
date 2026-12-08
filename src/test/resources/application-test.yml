@@ -1,0 +1,44 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:hms_test_db;DB_CLOSE_DELAY=-1;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: false
+
+  cache:
+    type: none
+
+  mail:
+    host: localhost
+    port: 3025
+
+app:
+  jwt:
+    secret: TestSecretKeyForIntegrationTestingPurposesOnly1234567890AbCdEfGh
+    access-token-expiration-ms: 900000
+    refresh-token-expiration-ms: 604800000
+  frontend-url: http://localhost:5173
+  file:
+    upload-dir: ./test-uploads
+  admin:
+    default-username: admin
+    default-email: admin@hospital.com
+    default-password: Admin@123
+  security:
+    max-login-attempts: 5
+    lockout-duration-minutes: 15
+    rate-limit-requests-per-minute: 20
+
+springdoc:
+  swagger-ui:
+    enabled: false
+
+logging:
+  level:
+    root: WARN
